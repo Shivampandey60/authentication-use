@@ -1,0 +1,10 @@
+const express = require("express");
+const Routes = require("./routes/auth.routes");
+const cookiparser = require("cookie-parser");
+const app = express();
+const router = require("./routes/post.routes");
+app.use(express.json());
+app.use(cookiparser());
+app.use("/api/auth", Routes);
+app.use("/api/posts", router);
+module.exports = app;
