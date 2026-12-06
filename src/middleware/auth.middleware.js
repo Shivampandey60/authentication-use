@@ -3,7 +3,7 @@ const userModel=require("../model/user.model")
 
 
 
- async function authmiddleware (req, res,next)  {
+ async function authMiddleware (req,res,next)  {
   const token = req.cookies.token;
   if (!token) {
     return res.status(401).json({
@@ -12,18 +12,19 @@ const userModel=require("../model/user.model")
   }
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await userModel.findone({
-      _id: decoded.Id,
+    const user = await userModel.findOne({
+      _id: decoded.id,
     });
     req.user = user;
     next();
   } catch (err) {
+    console.error(err.message);
     return res.status(401).json({
-      message: "invalid token pplease login again",
+      message: "invalid token please login again",
     });
   }
 }
 
 module.exports = {
-  authmiddleware,
+  authMiddleware,
 };
