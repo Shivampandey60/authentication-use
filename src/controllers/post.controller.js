@@ -9,7 +9,9 @@ async function createPostController(req,res){
  
  const base64image=new Buffer.from(File.buffer).toString("base64");
 const caption=await genratecaption (base64image);
-console.log("caption generated:",caption);
+res.json({
+    message:caption
+})
 }
 
 module.exports={
